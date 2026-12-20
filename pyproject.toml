@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vsvosr2"
+version = "0.1.0"
+description = "VOSR 2.0 one-step diffusion super-resolution for VapourSynth"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "vsvosr2/upstream/LICENSE", "vsvosr2/upstream_dinov2/LICENSE"]
+authors = [{ name = "Selur" }]
+keywords = ["VapourSynth", "VOSR", "super-resolution", "upscaling", "restoration", "PyTorch"]
+classifiers = [
+  "Environment :: GPU :: NVIDIA CUDA",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "diffusers>=0.35",
+  "einops>=0.8",
+  "huggingface_hub",
+  "numpy",
+  "opencv-python",
+  "safetensors",
+  "timm",
+  "torch>=2.5",
+  "VapourSynth>=66",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["vsvosr2"]
+exclude = ["vsvosr2/models/*"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["vsvosr2/models/*"]

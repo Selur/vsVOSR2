@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+vsvosr2/models/*
+build/
+dist/
+*.egg-info/
