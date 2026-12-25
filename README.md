@@ -36,6 +36,23 @@ clip.set_output()
 
 All parameters are described in the docstring of `vosr2()`.
 
+## Parameters
+
+`vsvosr2.vosr2(clip, scale=2, seed=42, color_match="wavelet", precision="bf16", compile=False, device_index=0, model_dir=None, auto_download=False, debug=False)`
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `clip` |  | progressive RGB clip, 8 to 16 bit integer, RGBH or RGBS; the output has the same format. |
+| `scale` | `2` | 1 (restore only), 2, 3 or 4; the input is resized with bicubic to the output size first. |
+| `seed` | `42` | seed of the noise; every frame uses the same noise, so the output of a frame depends only on that frame. |
+| `color_match` | `"wavelet"` | 'wavelet' takes the low frequencies (colors, brightness) from the input, 'adain' matches mean and deviation per channel, 'off' keeps the colors of the model. |
+| `precision` | `"bf16"` | 'bf16' (about twice as fast, less video memory) or 'fp32'. |
+| `compile` | `False` | run the DiT blocks through torch.compile as the upstream code does: about 20 % faster in bf16, but needs triton (triton-windows on Windows), and the first frame of every size waits for the compilation. The output differs slightly (rounding) from compile=False. |
+| `device_index` | `0` | CUDA device. |
+| `model_dir` | `None` | folder with the model files; default `vsvosr2/models` inside the package. |
+| `auto_download` | `False` | download missing model files from Hugging Face on first use. |
+| `debug` | `False` | print the upstream output to stderr; without it the upstream output is discarded. |
+
 ## How it works
 
 The input is resized with bicubic to the output size and encoded by the Qwen-Image VAE. The DiT runs on square
